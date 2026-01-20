@@ -109,6 +109,21 @@ public class Manager {
         // -----
         // TO DO
         // -----
+        try {
+            session = factory.openSession();
+            tx = session.beginTransaction();
+            
+            habilitat = new Habilitat(nom, descripcio, cost);
+            session.persist(habilitat);
+            
+            tx.commit();
+            System.out.println("[OK] Habilitat creada: " + nom);
+        } catch (Exception e) {
+            if (tx != null) tx.rollback();
+            System.err.println("Error creant Habilitat: " + e.getMessage());
+        } finally {
+            if (session != null) session.close();
+        }
 
         return habilitat;
     }
@@ -143,6 +158,27 @@ public class Manager {
         Personatge personatge = null;
         // -----
         // TO DO
+
+        try {
+            session = factory.openSession();
+            tx = session.beginTransaction();
+            
+            personatge= new Personatge(nom, atac, defensa, faccio);
+            
+            for (Habilitat habilitat : habilitats){
+                personatge.addHabilitat(habilitat);
+            }
+
+            session.persist(personatge);
+            
+            tx.commit();
+            System.out.println("[OK] Personaje creada: " + nom);
+        } catch (Exception e) {
+            if (tx != null) tx.rollback();
+            System.err.println("Error creant Personaje: " + e.getMessage());
+        } finally {
+            if (session != null) session.close();
+        }
         // -----
         return personatge;
     }
@@ -201,6 +237,28 @@ public class Manager {
     public static void printPersonatges() {
         // -----
         // TO DO
+
+        Session session = null;
+        
+        try {
+            session = factory.openSession();
+            var personatges = session.createQuery("FROM Personatge", Personatge.class).list();
+            
+            System.out.println("\nPERSONATGES:");
+            for (Personatge p : personatges) {
+                String habi = "";
+                for (Habilitat h: p.getHabilitats()){
+                    habi += h.getNom()  + " ";
+                }
+                System.out.println(p.getNom()+" ("+p.getFaccio().getNom()+")" + "\n  Atac: "+ p.getAtac()+ " | Defensa: "+p.getDefensa()+"\n  Habilitats: "+habi);
+
+
+            }
+        } catch (Exception e) {
+            System.err.println("Error llegint Personatges: " + e.getMessage());
+        } finally {
+            if (session != null) session.close();
+        }
         // -----
     }
 }

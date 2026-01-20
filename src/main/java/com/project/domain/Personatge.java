@@ -25,9 +25,17 @@ public class Personatge implements Serializable {
     private Double defensa;
 
     // TO DO
+    @ManyToOne
+    @JoinColumn(name = "faccio_id")
     private Faccio faccio;
 
     // TO DO
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+        name= "personatge_habilitat",
+        joinColumns = @JoinColumn(name = "personatge_id"),
+        inverseJoinColumns = @JoinColumn(name= "habilitat_id")
+    )
     private Set<Habilitat> habilitats = new HashSet<>();
 
     // Constructors

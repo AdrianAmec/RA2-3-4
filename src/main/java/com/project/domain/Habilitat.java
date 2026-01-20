@@ -25,6 +25,8 @@ public class Habilitat implements Serializable {
     private Integer costEstamina;
 
     // TO DO
+    @ManyToMany(mappedBy = "habilitats",fetch = FetchType.LAZY)
+    
     private Set<Personatge> personatges = new HashSet<>();
 
     // Constructors
