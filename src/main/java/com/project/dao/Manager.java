@@ -117,7 +117,7 @@ public class Manager {
             session.persist(habilitat);
             
             tx.commit();
-            System.out.println("[OK] Habilitat creada: " + nom);
+            System.out.println("[OK] Habilitat creada: " + nom+" (cost: "+cost+")");
         } catch (Exception e) {
             if (tx != null) tx.rollback();
             System.err.println("Error creant Habilitat: " + e.getMessage());
@@ -172,10 +172,10 @@ public class Manager {
             session.persist(personatge);
             
             tx.commit();
-            System.out.println("[OK] Personaje creada: " + nom);
+            System.out.println("[OK] Personatge creada: " + nom+" ("+faccio.getNom()+")");
         } catch (Exception e) {
             if (tx != null) tx.rollback();
-            System.err.println("Error creant Personaje: " + e.getMessage());
+            System.err.println("Error creant Personatge: " + e.getMessage());
         } finally {
             if (session != null) session.close();
         }
